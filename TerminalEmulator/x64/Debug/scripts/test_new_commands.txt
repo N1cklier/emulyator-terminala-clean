@@ -1,0 +1,13 @@
+who
+du
+
+du /home/student
+cd /home/student
+ls
+du
+
+du /несуществующий/путь
+du /home/student/config.txt
+who --неизвестный-параметр
+
+conf-dump

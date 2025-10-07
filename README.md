@@ -2,6 +2,8 @@
 
 # Марюнин Никита Викторович
 
+## Работа выполнена Марюниным Никитой Викторовичем
+
 ## 1. Общее описание
 
 Эмулятор командной строки UNIX-подобных систем, разработанный на C++ для Windows. Проект реализует базовую функциональность REPL (Read-Eval-Print-Loop) цикла с поддержкой конфигурации, скриптов и виртуальной файловой системы (VFS).
@@ -29,10 +31,13 @@
 
 - **ls** - Просмотр содержимого директории в VFS
 - **cd** - Навигация по директориям VFS
+- **du** - Вывод размера файлов и папок (рекурсивный расчет)
+- **who** - Информация о текущем пользователе системы
 - **exit** - Завершение работы эмулятора
 - **conf-dump** - Вывод текущей конфигурации эмулятора
 
 ### Параметры командной строки:
+
 - **--vfs-path <путь>** - Указание пути к виртуальной файловой системе
 - **--script <путь>** - Запуск скрипта при старте эмулятора
 
@@ -46,6 +51,7 @@
 - Выполнение стартовых скриптов
 - Остановка при первой ошибке в скрипте
 - Вывод конфигурации эмулятора
+- Рекурсивный расчет размеров файловой системы
 
 ## 3. Сборка и запуск
 
@@ -58,26 +64,27 @@
 ### Сборка в Visual Studio:
 
 1. Открыть решение `TerminalEmulator.sln`
-2. Выбрать конфигурацию Debug/Release  
+2. Выбрать конфигурацию Debug/Release 
 3. Нажать Build → Build Solution (Ctrl+Shift+B)
 
 ### Запуск
 
-- **Через файлы с расширением .bat**
+- **С помощью готовых .bat файлов**
 - **Интерактивный режим (VFS по умолчанию)** - TerminalEmulator.exe (в папке с файлом)
-- **VFS из архива** - TerminalEmulator.exe --vfs-path scripts/test.vfs.zip
-- **Запуск со скриптом** - TerminalEmulator.exe --script scripts/test_vfs_basic.txt
-- **Комбинированный** - TerminalEmulator.exe --vfs-path scripts/test.vfs.zip --script scripts/test_zip_loading.txt
+- **Запуск со скриптом** - TerminalEmulator.exe --script <путь>
+- **Запуск VFS** - TerminalEmulator.exe --vfs-path <путь> (например, к архиву test.vfs.zip)
+- **Комбинированный** - TerminalEmulator.exe --vfs-path <путь> --script <путь>
 
 ## 4. Тестовые файлы
 
 ### Скрипты
 
-- scripts/test_vfs_basic.txt - тестирование VFS по умолчанию
-- scripts/test_zip_loading.txt - тестирование загрузки из ZIP
+- test_vfs_basic.txt - тестирование VFS по умолчанию
+- test_zip_loading.txt - тестирование загрузки из ZIP
+- test_new_commands.txt - тестирование команд du и who
 - test.vfs.zip - содержит тестовые файлы для проверки функциональности
 
-## 5. Примеры использования
+## 5. Примеры использования с консолью
 
 ### Работа с VFS по умолчанию:
 ```bash
@@ -87,31 +94,41 @@ home
 programs
 system
 temp
-
 $ cd home/student
 Переход в директорию: home/student
-
 $ ls
 Содержимое текущей директории:
 README.txt
 config.txt
 lab1.txt
 documents
-
 $ cd documents/projects/university
 Переход в директорию: documents/projects/university
-
 $ ls
 Содержимое текущей директории:
 name.txt
 ```
 
+### Команда du - вывод размеров файлов и папок:
+```bash
+$ du /home/student
+Размер /home/student:
+182 байт - README.txt
+78 байт - config.txt
+9 байт - documents
+30 байт - lab1.txt
+Всего: 299 байт
+```
+
+### Команда who - информация о пользователе:
+```bash
+Текущий пользователь: User123
+Компьютер: DESKTOP-ABC123
+```
+
 ### Загрузка из ZIP-архива:
 ```bash
-Microsoft Windows [Version 10.0.22621.1413]
-(c) Корпорация Майкрософт (Microsoft Corporation). Все права защищены.
-
-C:\Users\пк\Desktop\КУ\emulyator-terminala\TerminalEmulator\x64\Debug>TerminalEmulator.exe --vfs-path test.vfs.zip
+C:\Users\PC\Desktop\emulyator-terminala\TerminalEmulator\x64\Debug>TerminalEmulator.exe --vfs-path scripts\test.vfs.zip
 Запуск с параметрами:
 VFS Path: test.vfs.zip
 Script Path:
@@ -122,19 +139,17 @@ Script Path:
 Найден файл в архиве: test.vfs/data/config.txt
 Найден файл в архиве: test.vfs/test.txt
 Загружено файлов из архива: 3
-
 $ ls
 Содержимое текущей директории:
 test.vfs
-
 $ cd test.vfs
 Переход в директорию: test.vfs
-
 $ ls
 Содержимое текущей директории:
 data
 test.txt
 ```
+
 ### Конфигурация эмулятора:
 ```bash
 $ conf-dump
@@ -142,6 +157,7 @@ VFS Path: .
 Script Path:
 VFS Root: инициализирована
 ```
+
 ### Завершение работы:
 ```bash
 $ exit

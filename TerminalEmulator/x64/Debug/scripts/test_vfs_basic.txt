@@ -1,6 +1,9 @@
-ls
-cd home/student
-ls
-cd documents/projects/university
-ls
+# Тестирование VFS по умолчанию
 conf-dump
+ls
+ls /home/student
+ls /home/student/documents/projects/university
+cd /home/student
+ls
+cd documents/projects
+ls
