@@ -1,0 +1,3 @@
+ls -l
+cd /home
+conf-dump

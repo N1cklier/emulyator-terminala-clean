@@ -1,1 +1,1 @@
-C:\Users\пк\Desktop\КУ\emulyator-terminala\TerminalEmulator\x64\Release\TerminalEmulator.exe
+C:\Users\пк\Desktop\Новая папка\emulyator-terminala\TerminalEmulator\x64\Release\TerminalEmulator.exe
