@@ -1,0 +1,6 @@
+ls
+cd home/student
+ls
+cd documents/projects/university
+ls
+conf-dump
