@@ -1,0 +1,2 @@
+C:\Users\пк\Desktop\КУ\TerminalEmulator\x64\Debug\TerminalEmulator.exe
+C:\Users\пк\Desktop\КУ\emulyator-terminala\TerminalEmulator\x64\Debug\TerminalEmulator.exe
